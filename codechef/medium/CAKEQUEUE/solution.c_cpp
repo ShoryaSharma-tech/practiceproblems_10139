@@ -1,0 +1,46 @@
+#include <algorithm>
+#include <iostream>
+#include <utility>
+#include <vector>
+
+using namespace std;
+
+void solve() {
+    int n;
+    if (!(cin >> n)) return;
+
+    vector<pair<long long, int>> customers(n);
+    for (int i = 0; i < n; ++i) {
+        long long cakes;
+        cin >> cakes;
+        customers[i] = {cakes, i + 1};
+    }
+
+    sort(customers.begin(), customers.end());
+
+    long long completed_cakes = 0;
+    for (int i = 0; i < n; ++i) {
+        long long cakes = customers[i].first;
+        int id = customers[i].second;
+
+        long long remaining_customers = n - i;
+        completed_cakes += (cakes - completed_cakes) * remaining_customers;
+
+        if (i > 0) cout << ' ';
+        cout << id;
+    }
+    cout << '\n';
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    if (cin >> t) {
+        while (t--) {
+            solve();
+        }
+    }
+    return 0;
+}
