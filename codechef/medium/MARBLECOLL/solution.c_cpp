@@ -1,0 +1,54 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int T;
+    if (!(cin >> T)) return 0;
+
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<long long> A(N);
+        long long min_cost = LLONG_MAX;
+        for (int i = 0; i < N; ++i) {
+            cin >> A[i];
+            min_cost = min(min_cost, A[i]);
+        }
+
+        long long ans = LLONG_MAX;
+
+        // Try each marble type i as the anchor we keep at least 1 of
+        for (int i = 0; i < N; ++i) {
+            // Collect costs of the other N - 1 types
+            vector<long long> others;
+            others.reserve(N - 1);
+            for (int j = 0; j < N; ++j) {
+                if (j != i) others.push_back(A[j]);
+            }
+            sort(others.begin(), others.end());
+
+            // Prefix sums of 'others' so buying the cheapest k of them takes O(1)
+            vector<long long> pref(others.size() + 1, 0);
+            for (size_t idx = 0; idx < others.size(); ++idx) {
+                pref[idx + 1] = pref[idx] + others[idx];
+            }
+
+            // Suppose we get 't' of the other types via trades (0 <= t <= N - 1).
+            // Each traded marble requires 2 marbles of cost 'min_cost'.
+            // The remaining (N - 1 - t) types are bought directly using the cheapest available.
+            for (int t = 0; t <= N - 1; ++t) {
+                int direct_count = (N - 1) - t;
+                long long trade_cost = 2LL * t * min_cost;
+                long long direct_cost = pref[direct_count];
+                ans = min(ans, A[i] + trade_cost + direct_cost);
+            }
+        }
+
+        cout << ans << '\n';
+    }
+
+    return 0;
+}
