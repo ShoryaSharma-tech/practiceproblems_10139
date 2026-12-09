@@ -1,0 +1,20 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    long long g, r, t;
+    if (cin >> g >> r >> t) {
+        long long cycle = g + r;
+        long long rem = t % cycle;
+        if (rem < g) {
+            cout << "GREEN\n";
+        } else {
+            cout << "RED\n";
+        }
+    }
+
+    return 0;
+}
