@@ -64,7 +64,7 @@ overflow
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-12T19:06:44.071Z  
+**Submitted:** 2026-12-12T19:07:01.351Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
